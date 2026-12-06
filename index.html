@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Bliss</title>
+    
+    <style>
+        body {
+    background-color: #f5e6d3;
+    color: #4b2e2e;
+    text-align: center;
+    font-family: Arial;
+}
+
+img {
+    display: block;
+    margin: 20px auto;
+    border-radius: 15px;
+}        
+        button {
+            background-color: brown;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+       }
+.btn {
+    background-color: brown;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+}.menu button {
+    background-color: brown;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.menu button:hover {
+    background-color: #5c2c06;
+}
+input[type="text"],
+input[type="tel"],
+textarea {
+    padding: 10px;
+    border: 1px solid brown;
+    border-radius: 6px;
+    font-size: 15px;
+    margin: 5px;
+}
+
+textarea {
+    width: 200px;
+    height: 60px;
+}
+
+button {
+    cursor: pointer;
+}
+footer {
+    background-color: #4b2e1f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 10px;
+}
+
+footer h2 {
+    color: #f5deb3;
+}
+
+footer p {
+    font-size: 14px;
+}
+@media screen and (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    input, textarea {
+        max-width: 90%;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    footer {
+        padding: 15px;
+    }
+}
+button {
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #5c2c06;
+}
+    </style>
+
+</head>
+
+<body>
+
+    <h2>☕ COFFEE BLISS</h2>
+
+    <h1>Welcome to Coffee Bliss!</h1>
+    
+    <p>Your favourite coffee shop.</
+p>
+     
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500" width="300">
+
+    <a href="#menu" class="btn">Explore Our Menu</a>
+<h2 id="menu">☕ Our Coffee Menu</h2>
+<div class="menu">
+    <h3>☕ Cappuccino</h3>
+    <p>Price: ₹120</p>
+<label>Quantity:</label>
+<input type="number" min="1" value="1" id="qty1">
+<button onclick="orderCoffee('Cappuccino')">Order Now</button>
+    <h3>☕ Espresso</h3>
+    <p>Price: ₹90</p>
+<label>Quantity:</label>
+<input type="number" min="1" value="1" id="qty2">
+<button onclick="orderCoffee('Espresso')">Order Now</button>
+    <h3>🥤 Cold Coffee</h3>
+    <p>Price: ₹150</p>
+<label>Quantity:</label>
+<input type="number" min="1" value="1" id="qty3">
+<button onclick="orderCoffee('Cold Coffee')">Order Now</button>
+</div>
+<script>
+function calculateBill() {
+    let q1 = Number(document.getElementById("qty1").value);
+    let q2 = Number(document.getElementById("qty2").value);
+    let q3 = Number(document.getElementById("qty3").value);
+if (q1 < 1 || q2 < 1 || q3 < 1) {
+    alert("Please enter quantity 1 or more!");
+    return;
+}
+
+    let total = (q1 * 120) + (q2 * 90) + (q3 * 150);
+
+    document.getElementById("total").innerHTML =
+        "Total: ₹" + total;
+}
+
+function orderCoffee(name) {
+
+    let id = "";
+
+    if (name == "Cappuccino") {
+        id = "qty1";
+    }
+    else if (name == "Espresso") {
+        id = "qty2";
+    }
+    else if (name == "Cold Coffee") {
+        id = "qty3";
+    }
+
+    let quantity = Number(document.getElementById(id).value);
+
+    if (quantity < 1 || !Number.isInteger(quantity)) {
+        alert("Please enter quantity 1 or more!");
+        return;
+    }
+
+    alert("Your " + quantity + " " + name + " order has been selected!");
+}
+function placeOrder() {
+    let name = document.getElementById("customerName").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+
+    if (name == "" || phone == "" || address == "") {
+        alert("Please fill all details!");
+    }
+    else {
+        let q1 = Number(document.getElementById("qty1").value);
+let q2 = Number(document.getElementById("qty2").value);
+let q3 = Number(document.getElementById("qty3").value);
+
+let total = (q1 * 120) + (q2 * 90) + (q3 * 150);
+
+document.getElementById("orderSummary").innerHTML =
+    "Thank you " + name + "!<br>" +
+    "Cappuccino: " + q1 + "<br>" +
+    "Espresso: " + q2 + "<br>" +
+    "Cold Coffee: " + q3 + "<br>" +
+    "Phone: " + phone + "<br>" +
+    "Address: " + address + "<br>" +
+    "Total Bill: ₹" + total;
+    }
+}
+</script>
+<h2>My Total Bill</h2>
+
+<button onclick="calculateBill()">Calculate Total</button>
+
+<h3 id="total">Total: ₹0</h3>
+<h2>Customer Details</h2>
+
+<label>Your Name:</label>
+<input type="text" id="customerName" placeholder="Enter your name">
+
+<br><br>
+
+<label>Phone Number:</label>
+<input type="tel" id="phone" placeholder="Enter phone number">
+
+<br><br>
+
+<label>Address:</label>
+<textarea id="address" placeholder="Enter your address"></textarea>
+
+<br><br>
+
+<button onclick="placeOrder()">Place Order</button>
+<h2>Order Summary</h2>
+
+<div id="orderSummary">
+    Your order details will appear here.
+</div>
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    Back to Top ↑
+</button>
+<footer>
+    <h2>☕ Coffee Bliss</h2>
+    <p>Fresh Coffee, Fresh Mood!</p>
+    <p>Contact: coffeebliss@gmail.com</p>
+    <p>© 2026 Coffee Bliss. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
